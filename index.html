@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Eine Einladung für dich</title>
+<meta name="claude:search" content="Eine winterliche digitale Einladung zum gemeinsamen Essen, gestaltet als Umschlag mit Karte und Gutschein. Man öffnet den Umschlag, liest die Einladung und wählt zwischen einer Überraschung und einem eigenen Restaurantwunsch. Dunkelblaue Schneelandschaft mit goldenen Akzenten, wie eine Geschenkkarte.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#10203b">
+<meta name="description" content="Hier wartet eine kleine Überraschung auf dich.">
+<meta property="og:title" content="Eine Einladung für dich">
+<meta property="og:description" content="Hier wartet eine kleine Überraschung auf dich.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://adonner07.github.io/fuer-opa/vorschau.jpg">
+<link rel="stylesheet" href="styles.css">
+<script>document.documentElement.classList.add('js', 'zu')</script>
+</head>
+<body>
+
+<!-- Wiederverwendete Zeichnungen -->
+<svg class="vorlagen" aria-hidden="true">
+  <symbol id="flocke" viewBox="-50 -50 100 100">
+    <g fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+      <g id="arm"><path d="M0 0V-44M-11-39 0-28 11-39M-13-25 0-13 13-25"/></g>
+      <use href="#arm" transform="rotate(60)"/><use href="#arm" transform="rotate(120)"/>
+      <use href="#arm" transform="rotate(180)"/><use href="#arm" transform="rotate(240)"/>
+      <use href="#arm" transform="rotate(300)"/>
+    </g>
+  </symbol>
+
+  <symbol id="tanne" viewBox="0 0 100 160">
+    <path fill="#0c1a31" d="M45 130h10v28H45z"/>
+    <path fill="#1d3f5e" d="M50 4C56 24 66 38 78 50Q70 53 64 51 74 72 90 86 80 90 71 86 82 110 98 128 50 146 2 128 18 110 29 86 20 90 10 86 26 72 36 51 30 53 22 50C34 38 44 24 50 4Z"/>
+    <path fill="#14304b" d="M50 4C56 24 66 38 78 50Q70 53 64 51 74 72 90 86 80 90 71 86 82 110 98 128 76 138 52 137 60 70 50 4Z"/>
+    <path fill="#eaf3f9" d="M50 4C45 22 34 38 22 50 34 50 40 40 48 40 56 40 60 46 66 42 58 32 54 18 50 4ZM36 51C30 66 20 78 10 86 26 86 32 74 44 77 54 80 60 72 72 74 67 66 64 58 64 51 54 58 46 56 36 51ZM29 86C24 104 12 118 2 128 20 128 28 114 42 118 56 122 64 112 82 114 76 104 73 96 71 86 56 96 44 94 29 86Z"/>
+  </symbol>
+
+  <!-- Enkelkind: Farben kommen über --mantel, --muetze und --schal -->
+  <symbol id="enkel" viewBox="0 0 50 100">
+    <path fill="#0c1a31" d="M15 72h8v25h-9zM27 72h8l2 25h-9z"/>
+    <path fill="var(--mantel)" d="M25 36C13 36 11 46 8 78Q25 84 42 78C39 46 37 36 25 36Z"/>
+    <path fill="#0a1730" opacity=".22" d="M8 78Q25 84 42 78C39 46 37 36 25 36 18 54 18 66 8 78Z"/>
+    <circle cx="25" cy="25" r="11" fill="#f0c9a6"/>
+    <path fill="var(--muetze)" d="M12 25C11 6 39 6 38 25Q25 20 12 25Z"/>
+    <circle cx="25" cy="8" r="4.5" fill="#fff"/>
+    <path fill="var(--schal)" d="M14 34Q25 41 36 34L37 40Q25 47 13 40ZM15 40l8 3-3 18-8-2z"/>
+  </symbol>
+
+  <symbol id="opa" viewBox="0 0 64 104">
+    <path d="M57 100V58q0-7-7-6" fill="none" stroke="#c99a56" stroke-width="3" stroke-linecap="round"/>
+    <path fill="#0c1a31" d="M18 76h10v25H16zM31 76h10l2 25H32z"/>
+    <path fill="#8a6a45" d="M30 36C15 36 12 48 9 84Q30 91 51 84C48 48 45 36 30 36Z"/>
+    <path fill="#0a1730" opacity=".2" d="M9 84Q30 91 51 84C48 48 45 36 30 36 22 56 20 70 9 84Z"/>
+    <path d="M44 48q6 8 9 9" stroke="#8a6a45" stroke-width="8" stroke-linecap="round"/>
+    <circle cx="30" cy="25" r="12" fill="#f0c9a6"/>
+    <path fill="#fff" d="M18 26q0 13 12 13t12-13q-5 6-12 6t-12-6Z"/>
+    <path fill="#3b4c63" d="M17 18C18 5 42 5 43 18Z"/><path fill="#2c3b51" d="M11 17h38q2 5-3 5H14q-5 0-3-5Z"/>
+    <path fill="#c9dfee" d="M18 36q12 7 24 0l1 6q-13 7-26 0z"/>
+  </symbol>
+</svg>
+
+<canvas class="schnee" aria-hidden="true"></canvas>
+
+<!-- Umschlag -->
+<div class="huelle" id="huelle">
+  <button class="umschlag" id="oeffnen" type="button" aria-label="Umschlag für Opa öffnen">
+    <span class="kuvert" aria-hidden="true">
+      <span class="innen"></span><span class="brief"></span><span class="tasche"></span>
+      <span class="lasche"></span>
+      <span class="siegel"><svg><use href="#flocke"/></svg></span>
+      <span class="anschrift">Für Opa</span>
+    </span>
+    <span class="hinweis">Tippe auf den Umschlag</span>
+  </button>
+</div>
+
+<main class="karte" id="karte">
+  <header class="szene">
+    <canvas class="schnee" aria-hidden="true"></canvas>
+    <h1 id="titel" tabindex="-1">Eine Einladung für dich</h1>
+    <svg class="landschaft" viewBox="0 0 1000 380" preserveAspectRatio="xMidYMax slice" role="img"
+         aria-label="Opa und seine fünf Enkelkinder gehen durch den Schnee zu einem hell erleuchteten Gasthaus">
+      <defs>
+        <linearGradient id="berg" x2="0" y2="1"><stop stop-color="#5b80a3"/><stop offset="1" stop-color="#3b6088"/></linearGradient>
+        <linearGradient id="feld" x2="0" y2="1"><stop stop-color="#f4f9fc"/><stop offset="1" stop-color="#cfe1ee"/></linearGradient>
+        <radialGradient id="schein"><stop stop-color="#ffd98a" stop-opacity=".75"/><stop offset="1" stop-color="#ffd98a" stop-opacity="0"/></radialGradient>
+      </defs>
+      <g fill="#fff"><circle cx="90" cy="60" r="1.6"/><circle cx="210" cy="24" r="1.3"/><circle cx="250" cy="96" r="1.8"/><circle cx="420" cy="34" r="1.3"/><circle cx="505" cy="72" r="1.6"/><circle cx="880" cy="40" r="1.7"/><circle cx="950" cy="92" r="1.3"/><circle cx="640" cy="20" r="1.4"/></g>
+      <path fill="#f6ecd2" d="M338 63A30 30 0 1 0 359 100 24 24 0 1 1 338 63Z"/>
+      <path fill="url(#berg)" d="M0 240Q90 160 150 170T270 200Q350 110 420 130T560 210Q680 90 760 116T900 190Q960 160 1000 176V380H0Z"/>
+      <path fill="#dcebf5" d="M345 152Q388 112 420 130 446 140 470 158 446 152 430 166 412 146 390 160 368 146 345 152ZM672 146Q724 102 760 116 796 126 822 146 796 142 780 158 760 138 736 154 708 136 672 146Z"/>
+      <path fill="#8fb4d0" d="M0 262Q170 206 380 246T760 230T1000 236V380H0Z"/>
+      <g opacity=".75"><use href="#tanne" x="60" y="164" width="56" height="90"/><use href="#tanne" x="110" y="176" width="46" height="74"/><use href="#tanne" x="440" y="182" width="40" height="66"/><use href="#tanne" x="476" y="172" width="48" height="78"/><use href="#tanne" x="900" y="150" width="56" height="90"/></g>
+      <path fill="url(#feld)" d="M0 306Q200 264 430 292T1000 268V380H0Z"/>
+
+      <!-- Gasthaus -->
+      <ellipse cx="672" cy="272" rx="190" ry="110" fill="url(#schein)"/>
+      <g class="rauch" fill="none" stroke="#dcebf5" stroke-width="7" stroke-linecap="round" opacity=".5"><path d="M735 104q-10-14 2-26t2-28"/></g>
+      <path fill="#6d4a35" d="M724 108h22v50h-22z"/><path fill="#f4f9fc" d="M720 104h30v9h-30z"/>
+      <path fill="#e9dcc2" d="M580 196h184v98H580z"/><path fill="#c9b593" d="M722 196h42v98h-42z"/>
+      <path fill="#7a5238" d="M580 226h184v6H580zM580 196h6v98h-6zM758 196h6v98h-6z"/>
+      <path fill="#7a5238" d="M672 128 772 204H572Z"/><path fill="#f7fbfd" d="M672 112Q730 146 790 206 776 216 766 204 750 212 738 192 706 168 672 146 638 168 606 192 594 212 578 204 568 216 554 206 614 146 672 112Z"/>
+      <g fill="#ffcf73" stroke="#7a5238" stroke-width="4"><path d="M658 166h28v28h-28zM598 240h34v32h-34zM712 240h34v32h-34z"/><path d="M672 166v28M615 240v32M729 240v32" stroke-width="3"/></g>
+      <path fill="#fff" d="M594 272h42v6h-42zM708 272h42v6h-42z"/>
+      <path fill="#5b3a28" d="M654 294v-40q18-20 36 0v40z"/><path fill="#ffcf73" d="M661 270v-13q11-11 22 0v13z"/><circle cx="684" cy="280" r="2" fill="#e2c58d"/>
+      <path stroke="#5b3a28" stroke-width="3" d="M580 214h-38M548 214v8M568 214v8"/><circle cx="558" cy="236" r="16" fill="#1c3558" stroke="#d9b877" stroke-width="2.5"/>
+      <path d="M553 227v18M550 227v6q3 3 6 0v-6M563 245v-18q-4 5 0 11" fill="none" stroke="#f1dcae" stroke-width="1.8" stroke-linecap="round"/>
+
+      <path fill="#fbfdfe" d="M0 338Q220 292 480 310 640 288 800 296T1000 298V380H0Z"/>
+      <path fill="#fff0c9" opacity=".8" d="M654 293h36q-6 22-70 42-70 20-190 24 150-34 224-66Z"/>
+      <use href="#tanne" x="196" y="204" width="76" height="122"/><use href="#tanne" x="140" y="232" width="60" height="96"/>
+      <use href="#tanne" x="786" y="186" width="76" height="122"/><use href="#tanne" x="848" y="208" width="58" height="94"/>
+      <use href="#tanne" x="20" y="222" width="72" height="116"/><use href="#tanne" x="930" y="200" width="66" height="106"/>
+
+      <g fill="#b9d0e1" opacity=".8"><ellipse cx="310" cy="350" rx="20" ry="4"/><ellipse cx="348" cy="354" rx="20" ry="4"/><ellipse cx="394" cy="356" rx="24" ry="4"/><ellipse cx="438" cy="352" rx="20" ry="4"/><ellipse cx="476" cy="346" rx="20" ry="4"/><ellipse cx="512" cy="338" rx="20" ry="4"/></g>
+      <use href="#enkel" x="288" y="270" width="41" height="82" style="--mantel:#a94a48;--muetze:#e2c58d;--schal:#eaf3f9"/>
+      <use href="#enkel" x="326" y="269" width="43" height="86" style="--mantel:#3f7296;--muetze:#1c3558;--schal:#e2c58d"/>
+      <use href="#opa" x="366" y="262" width="58" height="95"/>
+      <use href="#enkel" x="418" y="268" width="42" height="84" style="--mantel:#d9b877;--muetze:#a94a48;--schal:#1c3558"/>
+      <use href="#enkel" x="456" y="266" width="40" height="80" style="--mantel:#28507a;--muetze:#cfe0ec;--schal:#a94a48"/>
+      <use href="#enkel" x="492" y="260" width="40" height="80" style="--mantel:#5f8f8d;--muetze:#f4f9fc;--schal:#d9b877"/>
+    </svg>
+  </header>
+
+  <section class="brieftext">
+    <p class="vorschlag">Kleiner Vorschlag:</p>
+    <p class="einladung">Hiermit laden dich Michi, Maxi, Christina, Cosi und&nbsp;Andreas zu einem gemeinsamen Essen&nbsp;ein.</p>
+    <p>Wir möchten dir eine Freude machen und gemeinsam mit dir einen schönen Tag verbringen. Deshalb schenken wir dir einen gemeinsamen Restaurantbesuch, bei dem du dich einfach zurücklehnen und das Essen genießen kannst. Wo es hingeht, darfst du natürlich mitentscheiden!</p>
+  </section>
+
+  <section class="gutschein" aria-labelledby="gutschein-titel">
+    <div class="haupt">
+      <h2 id="gutschein-titel">Gutschein</h2>
+      <p class="wofuer">für ein gemeinsames Essen mit deinen Enkelkindern</p>
+      <dl>
+        <div><dt>Für</dt><dd>Opa</dd></div>
+        <div><dt>Von</dt><dd>Michi, Maxi, Christina, Cosi und Andreas</dd></div>
+        <div><dt>Wohin</dt><dd id="wohin" class="wohin leer" aria-live="polite">Das entscheidest du</dd></div>
+      </dl>
+    </div>
+    <div class="abriss" aria-hidden="true">
+      <svg viewBox="0 0 200 160">
+        <circle cx="100" cy="80" r="52" fill="#f4f9fc"/><circle cx="100" cy="80" r="37" fill="none" stroke="#c9dfee" stroke-width="2"/>
+        <use href="#flocke" x="76" y="56" width="48" height="48" color="#b8924f"/>
+        <g fill="none" stroke="#e2c58d" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 34v24q0 9 9 9t9-9V34M21 34v92M180 126V34q-14 14-10 48h10"/></g>
+      </svg>
+    </div>
+  </section>
+
+  <form class="auswahl" id="auswahl">
+    <fieldset>
+      <legend>Wohin sollen wir gehen?</legend>
+
+      <label class="option ueberraschung">
+        <input type="radio" name="wahl" id="wahl-ueberraschung" value="ueberraschung">
+        <svg aria-hidden="true"><use href="#flocke"/></svg>
+        <span><strong>Überrascht mich!</strong>Wir suchen etwas Schönes für dich aus.</span>
+      </label>
+
+      <div class="option wunsch">
+        <label for="wahl-wunsch"><input type="radio" name="wahl" id="wahl-wunsch" value="wunsch"><strong>Ich habe einen Wunsch</strong></label>
+        <textarea id="wunsch" rows="4" maxlength="600" aria-label="Dein Restaurantwunsch" placeholder="Hier kannst du deinen Restaurantwunsch eintragen ..."></textarea>
+      </div>
+    </fieldset>
+
+    <div class="antwort" id="antwort" hidden>
+      <p>Schick uns deine Antwort, dann kümmern wir uns um den Rest.</p>
+      <div class="knoepfe">
+        <a class="knopf" id="whatsapp" target="_blank" rel="noopener">Mit WhatsApp senden</a>
+        <a class="knopf hell" id="email">Per E-Mail senden</a>
+        <button class="knopf hell" id="kopieren" type="button">Text kopieren</button>
+      </div>
+      <p class="meldung" id="meldung" role="status"></p>
+    </div>
+  </form>
+
+  <footer>
+    <p class="schluss">Wir freuen uns auf einen schönen gemeinsamen Abend mit&nbsp;dir!</p>
+    <p class="namen" aria-label="Michi, Maxi, Christina, Cosi und Andreas">
+      <span>Michi</span> <span>Maxi</span> <span>Christina</span> <span>Cosi</span> <span>Andreas</span>
+    </p>
+  </footer>
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>

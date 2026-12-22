@@ -1,0 +1,160 @@
+@font-face { font-family: Rosarivo; src: url(fonts/rosarivo-400.woff2) format("woff2"); font-display: swap }
+@font-face { font-family: "Alegreya Sans"; src: url(fonts/alegreya-sans-400.woff2) format("woff2"); font-display: swap }
+@font-face { font-family: "Alegreya Sans"; font-weight: 700; src: url(fonts/alegreya-sans-700.woff2) format("woff2"); font-display: swap }
+@font-face { font-family: Caveat; font-weight: 600; src: url(fonts/caveat-600.woff2) format("woff2"); font-display: swap }
+/* Für jedes Enkelkind eine eigene Handschrift */
+@font-face { font-family: Hand1; src: url(fonts/nothing-you-could-do-400.woff2) format("woff2") }
+@font-face { font-family: Hand2; src: url(fonts/reenie-beanie-400.woff2) format("woff2") }
+@font-face { font-family: Hand3; src: url(fonts/homemade-apple-400.woff2) format("woff2") }
+@font-face { font-family: Hand4; src: url(fonts/gochi-hand-400.woff2) format("woff2") }
+@font-face { font-family: Hand5; src: url(fonts/covered-by-your-grace-400.woff2) format("woff2") }
+
+:root {
+  color-scheme: light;
+  --nacht: #10203b;
+  --blau: #1c3558;
+  --eis: #cfe0ec;
+  --reif: #eaf3f9;
+  --papier: #fcfdfe;
+  --beige: #f3e9d6;
+  --gold: #b8924f;
+  --goldhell: #e2c58d;
+  --tinte: #1a2c49;
+  --titel: Rosarivo, Georgia, serif;
+  --hand: Caveat, cursive;
+}
+
+* { box-sizing: border-box; min-width: 0 }
+[hidden] { display: none !important }
+html { background: var(--nacht) }
+body {
+  margin: 0;
+  min-height: 100vh;
+  padding: clamp(12px, 4vw, 56px) clamp(10px, 4vw, 48px);
+  background: linear-gradient(#10203b, #1c3a5f) fixed;
+  color: var(--tinte);
+  font: 1.25rem/1.55 "Alegreya Sans", "Segoe UI", sans-serif;
+  overflow-x: clip;
+}
+p, h1, h2, dl, dd { margin: 0 }
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px }
+#titel:focus { outline: none }
+.vorlagen { position: absolute; width: 0; height: 0 }
+.schnee { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none }
+
+/* ---------- Umschlag ---------- */
+.huelle { display: none }
+.zu body { overflow: hidden }
+.zu .karte { visibility: hidden; opacity: 0; transform: translateY(60px) }
+.js .huelle { position: fixed; inset: 0; z-index: 3; display: grid; place-items: center; padding: 20px; transition: opacity .6s 1.1s, visibility 0s 1.7s }
+.js:not(.zu) .huelle { opacity: 0; visibility: hidden }
+.umschlag { border: 0; padding: 12px; background: none; color: #fff; font: inherit; cursor: pointer; border-radius: 20px }
+.kuvert { --b: min(82vw, 500px); position: relative; display: block; width: var(--b); height: calc(var(--b) * .66); perspective: 1200px; filter: drop-shadow(0 24px 30px #0007); transition: transform .3s }
+.umschlag:hover .kuvert { transform: translateY(-5px) }
+.kuvert > span { position: absolute; display: block }
+.innen { inset: 0; border-radius: 12px; background: #a9c5d9 }
+.brief { inset: 6% 5% 8%; border-radius: 8px; background: var(--papier); border: 2px solid var(--goldhell); transition: transform .8s .5s }
+.tasche { inset: 0; border-radius: 12px; background: linear-gradient(#dfebf4, #cadeeb); clip-path: polygon(0 0, 50% 54%, 100% 0, 100% 100%, 0 100%) }
+.lasche { inset: 0 0 38%; border-radius: 12px 12px 0 0; background: linear-gradient(#f4f9fc, #dce9f2); clip-path: polygon(0 0, 100% 0, 50% 100%); transform-origin: top; transition: transform .7s }
+.siegel { left: 50%; top: 60%; width: 19%; aspect-ratio: 1; margin: -9.5% 0 0 -9.5%; border-radius: 47% 53% 50% 50% / 52% 48% 52% 48%; background: radial-gradient(circle at 35% 30%, #e6cb95, #b8924f 70%); box-shadow: inset 0 0 0 5px #a37f41, 0 3px 8px #0004; color: #fff7e4; transition: opacity .3s }
+.siegel svg { position: absolute; inset: 22%; width: 56%; height: 56% }
+.anschrift { left: 0; right: 0; bottom: 3%; text-align: center; color: var(--blau); font: 600 clamp(1.9rem, 8vw, 3rem)/1 var(--hand) }
+.hinweis { display: block; margin-top: 28px; font-size: 1.4rem }
+html:not(.zu) .lasche { transform: rotateX(180deg); z-index: 0 }
+html:not(.zu) .siegel { opacity: 0 }
+html:not(.zu) .brief { transform: translateY(-45%) }
+html:not(.zu) .hinweis { visibility: hidden }
+
+/* ---------- Karte ---------- */
+.karte { position: relative; z-index: 1; max-width: 860px; margin: auto; border-radius: 26px; background: var(--papier); box-shadow: 0 30px 70px #040c1c99; transition: opacity .8s 1.2s, transform .9s 1.2s, visibility 0s 1.2s }
+.szene { position: relative; overflow: hidden; border-radius: 26px 26px 0 0; background: linear-gradient(#152a4c, #2a4d75 55%, #47719a); color: #fff; text-align: center }
+.szene .schnee { position: absolute; z-index: 1 }
+h1 { position: relative; z-index: 2; padding: clamp(32px, 6vw, 54px) 20px 0; font: 400 clamp(2.4rem, 7.6vw, 4.1rem)/1.1 var(--titel); text-wrap: balance }
+.landschaft { display: block; width: 100%; height: clamp(250px, 43vw, 330px) }
+
+.brieftext { padding: clamp(28px, 5vw, 48px) clamp(20px, 9vw, 96px) clamp(32px, 5vw, 48px); text-align: center }
+.vorschlag { color: #86652c; font: 600 2rem/1.2 var(--hand) }
+.einladung { margin: 10px 0 22px; color: var(--blau); font: 400 clamp(1.55rem, 4.4vw, 2.1rem)/1.35 var(--titel); text-wrap: balance }
+.brieftext p:last-child { text-wrap: pretty }
+
+/* ---------- Gutschein ---------- */
+.gutschein {
+  --r: 13px; --stub: 210px;
+  position: relative; display: grid; grid-template-columns: 1fr var(--stub); margin: 0 clamp(12px, 4vw, 36px);
+  border-radius: 20px; color: #fff; background: linear-gradient(115deg, #142845, #234670);
+  -webkit-mask: radial-gradient(circle at calc(100% - var(--stub)) 0, #0000 var(--r), #000 calc(var(--r) + .5px)) top / 100% 51% no-repeat, radial-gradient(circle at calc(100% - var(--stub)) 100%, #0000 var(--r), #000 calc(var(--r) + .5px)) bottom / 100% 51% no-repeat;
+  mask: radial-gradient(circle at calc(100% - var(--stub)) 0, #0000 var(--r), #000 calc(var(--r) + .5px)) top / 100% 51% no-repeat, radial-gradient(circle at calc(100% - var(--stub)) 100%, #0000 var(--r), #000 calc(var(--r) + .5px)) bottom / 100% 51% no-repeat;
+}
+.haupt { margin: 12px 0 12px 12px; padding: clamp(20px, 4vw, 32px); border: 1.5px solid #e2c58d99; border-right: 0; border-radius: 12px 0 0 12px }
+.abriss { display: grid; place-items: center; margin: 12px 12px 12px 0; border: 1.5px solid #e2c58d99; border-left: 2px dashed #e2c58d; border-radius: 0 12px 12px 0 }
+.abriss svg { width: 86%; max-width: 180px }
+h2 { color: var(--goldhell); font: 400 clamp(2.7rem, 9vw, 4.2rem)/1 var(--titel) }
+.wofuer { margin: 10px 0 20px; line-height: 1.35 }
+dl > div { display: grid; grid-template-columns: 4.2rem 1fr; align-items: baseline; padding: 8px 0; border-top: 1px solid #cfe0ec40 }
+dt { color: var(--eis) }
+dd { font-weight: 700; line-height: 1.35 }
+.wohin { color: #ffe6b4; font: 600 1.85rem/1.15 var(--hand); overflow-wrap: anywhere; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 6; overflow: hidden }
+.wohin.leer { color: #bcd3e3 }
+
+/* ---------- Auswahl ---------- */
+.auswahl { padding: clamp(36px, 6vw, 56px) clamp(12px, 4vw, 36px) clamp(28px, 4vw, 40px) }
+fieldset { margin: 0; padding: 0; border: 0 }
+legend { width: 100%; padding: 0 0 20px; color: var(--blau); text-align: center; font: 400 clamp(1.8rem, 5vw, 2.4rem)/1.2 var(--titel) }
+.option { display: block; border: 2px solid var(--eis); border-radius: 20px; background: var(--reif); transition: border-color .2s, box-shadow .2s }
+.option strong { font-size: 1.4rem; line-height: 1.25 }
+.option:has(input:checked) { border-color: var(--gold); box-shadow: 0 0 0 3px var(--goldhell) }
+input[type=radio] { appearance: none; flex: none; width: 30px; height: 30px; margin: 0; border: 2px solid var(--blau); border-radius: 50%; background: #fff; cursor: pointer }
+input[type=radio]:checked { border-color: var(--blau); background: radial-gradient(circle, var(--blau) 45%, #fff 50%) }
+.ueberraschung { position: relative; display: flex; align-items: center; gap: 18px; padding: 26px clamp(18px, 4vw, 32px); overflow: hidden; cursor: pointer; border-color: var(--goldhell); background: linear-gradient(110deg, #f8efdd, #ecd7ac) }
+.ueberraschung:hover { box-shadow: 0 8px 22px #b8924f55 }
+.ueberraschung strong { display: block; color: var(--blau); font: 400 clamp(1.75rem, 6vw, 2.4rem)/1.2 var(--titel) }
+.ueberraschung span { position: relative }
+.ueberraschung svg { position: absolute; right: -24px; top: 50%; width: 170px; height: 170px; margin-top: -85px; color: #fff; opacity: .6 }
+.wunsch { margin-top: 18px; padding: 20px clamp(16px, 4vw, 32px) 24px }
+.wunsch label { display: flex; align-items: center; gap: 18px; min-height: 44px; cursor: pointer }
+textarea { display: block; width: 100%; min-height: 168px; margin-top: 12px; padding: 14px 18px; border: 2px solid #9dbace; border-radius: 14px; background: #fff; color: var(--tinte); font: inherit; resize: vertical }
+textarea::placeholder { color: #566b83; opacity: 1 }
+
+.antwort { margin-top: 28px; text-align: center }
+.knoepfe { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 16px }
+.knopf { display: inline-flex; align-items: center; justify-content: center; min-height: 54px; padding: 10px 24px; border: 2px solid var(--blau); border-radius: 27px; background: var(--blau); color: #fff; font: 700 1.2rem/1.2 "Alegreya Sans", sans-serif; text-decoration: none; cursor: pointer }
+.knopf:hover { background: #28507a }
+.knopf.hell { background: transparent; color: var(--blau) }
+.knopf.hell:hover { background: var(--reif) }
+.meldung:not(:empty) { margin-top: 14px }
+
+/* ---------- Abschluss ---------- */
+footer { padding: clamp(30px, 5vw, 46px) 20px clamp(36px, 6vw, 56px); border-radius: 0 0 26px 26px; background: var(--beige); text-align: center }
+.schluss { color: var(--blau); font: 400 clamp(1.5rem, 4.4vw, 2rem)/1.35 var(--titel); text-wrap: balance }
+.namen { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px 34px; margin-top: 22px; color: #24487a; line-height: 1.5 }
+.namen span:nth-child(1) { font: 1.8rem Hand1, cursive; transform: rotate(-4deg) }
+.namen span:nth-child(2) { font: 2.7rem Hand2, cursive; transform: rotate(3deg) }
+.namen span:nth-child(3) { font: 1.6rem Hand3, cursive; transform: rotate(-3deg) }
+.namen span:nth-child(4) { font: 2.1rem Hand4, cursive; transform: rotate(4deg) }
+.namen span:nth-child(5) { font: 2.2rem Hand5, cursive; transform: rotate(-2deg) }
+
+@media (max-width: 640px) {
+  /* Auf dem Handy liegt der Abriss unten statt rechts */
+  .gutschein {
+    --stub: 150px; grid-template-columns: 1fr; grid-template-rows: 1fr var(--stub);
+    -webkit-mask: radial-gradient(circle at 0 calc(100% - var(--stub)), #0000 var(--r), #000 calc(var(--r) + .5px)) left / 51% 100% no-repeat, radial-gradient(circle at 100% calc(100% - var(--stub)), #0000 var(--r), #000 calc(var(--r) + .5px)) right / 51% 100% no-repeat;
+    mask: radial-gradient(circle at 0 calc(100% - var(--stub)), #0000 var(--r), #000 calc(var(--r) + .5px)) left / 51% 100% no-repeat, radial-gradient(circle at 100% calc(100% - var(--stub)), #0000 var(--r), #000 calc(var(--r) + .5px)) right / 51% 100% no-repeat;
+  }
+  .haupt { margin: 10px 10px 0; border-right: 1.5px solid #e2c58d99; border-bottom: 0; border-radius: 12px 12px 0 0 }
+  .abriss { margin: 0 10px 10px; border: 1.5px solid #e2c58d99; border-top: 2px dashed #e2c58d; border-radius: 0 0 12px 12px }
+  .abriss svg { width: auto; height: 116px }
+  .knopf { width: 100% }
+  .ueberraschung svg { opacity: .35 }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, .js .huelle { transition: none !important }
+}
+
+@media print {
+  .schnee, .huelle, .antwort { display: none !important }
+  .zu .karte, .karte { visibility: visible; opacity: 1; transform: none; box-shadow: none }
+  body { padding: 0; background: none }
+  * { print-color-adjust: exact; -webkit-print-color-adjust: exact }
+  .gutschein, .option, footer { break-inside: avoid }
+}
