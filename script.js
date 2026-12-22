@@ -25,11 +25,8 @@ function aktualisieren() {
   $('wohin').textContent = wahl || 'Das entscheidest du';
   $('wohin').classList.toggle('leer', !wahl);
   $('antwort').hidden = !wahl;
-  $('meldung').textContent = '';
 
-  const text = encodeURIComponent(antwortText());
-  $('whatsapp').href = `https://wa.me/?text=${text}`;
-  $('email').href = `mailto:?subject=${encodeURIComponent('Unser gemeinsames Essen')}&body=${text}`;
+  $('whatsapp').href = `https://wa.me/?text=${encodeURIComponent(antwortText())}`;
 
   try {
     const art = document.querySelector('[name=wahl]:checked')?.value;
@@ -56,14 +53,6 @@ $('wahl-wunsch').addEventListener('click', () => wunsch.focus());
 wunsch.addEventListener('pointerup', () => { $('wahl-wunsch').checked = true; aktualisieren(); });
 wunsch.addEventListener('input', () => { $('wahl-wunsch').checked = true; aktualisieren(); });
 $('auswahl').addEventListener('submit', e => e.preventDefault());
-$('kopieren').addEventListener('click', async () => {
-  try {
-    await navigator.clipboard.writeText(antwortText());
-    $('meldung').textContent = 'Kopiert! Du kannst den Text jetzt in eine Nachricht einfügen.';
-  } catch {
-    $('meldung').textContent = 'Das Kopieren hat leider nicht geklappt.';
-  }
-});
 aktualisieren();
 
 /* ---------- Leise fallender Schnee ---------- */

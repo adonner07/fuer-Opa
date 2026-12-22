@@ -12,4 +12,4 @@ Eine winterliche Einladung zum gemeinsamen Essen, gestaltet als Gutschein.
 | `fonts/` | Schriften (SIL OFL 1.1, Homemade Apple: Apache 2.0) |
 | `vorschau.jpg` | Vorschaubild beim Verschicken des Links |
 
-Die Auswahl wird nur im Browser des Geräts gespeichert. Damit sie bei den Enkelkindern ankommt, schickt Opa sie über die Knöpfe unter der Auswahl per WhatsApp oder E-Mail.
+Die Auswahl wird nur im Browser des Geräts gespeichert. Damit sie bei den Enkelkindern ankommt, schickt Opa sie über den Knopf unter der Auswahl per WhatsApp.

@@ -116,12 +116,8 @@ textarea { display: block; width: 100%; min-height: 168px; margin-top: 12px; pad
 textarea::placeholder { color: #566b83; opacity: 1 }
 
 .antwort { margin-top: 28px; text-align: center }
-.knoepfe { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 16px }
-.knopf { display: inline-flex; align-items: center; justify-content: center; min-height: 54px; padding: 10px 24px; border: 2px solid var(--blau); border-radius: 27px; background: var(--blau); color: #fff; font: 700 1.2rem/1.2 "Alegreya Sans", sans-serif; text-decoration: none; cursor: pointer }
+.knopf { display: inline-flex; margin-top: 16px; align-items: center; justify-content: center; min-height: 54px; padding: 10px 24px; border: 2px solid var(--blau); border-radius: 27px; background: var(--blau); color: #fff; font: 700 1.2rem/1.2 "Alegreya Sans", sans-serif; text-decoration: none; cursor: pointer }
 .knopf:hover { background: #28507a }
-.knopf.hell { background: transparent; color: var(--blau) }
-.knopf.hell:hover { background: var(--reif) }
-.meldung:not(:empty) { margin-top: 14px }
 
 /* ---------- Abschluss ---------- */
 footer { padding: clamp(30px, 5vw, 46px) 20px clamp(36px, 6vw, 56px); border-radius: 0 0 26px 26px; background: var(--beige); text-align: center }
